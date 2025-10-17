@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>BODREN Coffee — Art in Every Cup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <meta name="description" content="BODREN Coffee — artisan coffee, cozy space, crafted for taste. Visit us or order online." />
+  <style>
+   
+    :root{
+      --bg-dark:#0f0b0a;
+      --card:#241b18;
+      --accent-1:#f6bd60; 
+      --accent-2:#9ad3bc;
+      --accent-3:#f28fbd; 
+      --muted:#bfb6a9;
+    }
+    html,body{height:100%;}
+    body{
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: linear-gradient(180deg,var(--bg-dark) 0%, #1a1513 100%);
+      color:var(--muted);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .text-gradient{background:linear-gradient(90deg,var(--accent-1),var(--accent-2)); -webkit-background-clip:text; -webkit-text-fill-color:transparent}
+    .shadow-soft{box-shadow:0 8px 30px rgba(2,2,2,0.6)}
+
+    .hero-bg{will-change:transform; transition:transform .12s linear}
+
+    :focus{outline:3px solid rgba(255,200,100,0.12); outline-offset:3px}
+
+    .card-accent{border:1px solid rgba(255,255,255,0.03)}
+
+    .visually-hidden{position:absolute;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+    .slide{display:none}
+    .slide.is-active{display:block}
+
+    .footer-grad{background:linear-gradient(90deg, rgba(20,16,15,1) 0%, rgba(30,23,21,1) 50%, rgba(25,18,16,1) 100%)}
+
+    @media (min-width: 1024px){
+      .hero-title{font-size:clamp(2.4rem,5vw,4.8rem)}
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+ 
+  <header class="fixed inset-x-0 top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+        <div class="flex items-center gap-4">
+        <a href="#hero" class="flex items-center gap-3 focus:outline-none" aria-label="Bodren home">
+        <img src="https://i.pinimg.com/1200x/d5/6d/99/d56d9968b5b49a9483aba543c6a6fd03.jpg" alt="coffee bean logo" class="w-11 h-11 rounded-full shadow-soft object-cover border-2 border-transparent"/>
+    <div>
+        <h1 class="font-extrabold text-xl lg:text-2xl leading-tight text-white">BODREN</h1>
+        <p class="text-xs text-gray-400 -mt-1">Coffee • Art • Community</p>
+        </div>
+        </a>
+        </div>
+
+        <nav class="hidden md:flex items-center space-x-8 text-sm font-semibold text-gray-200">
+          <a href="#menu" class="hover:text-amber-300 transition-colors">Menu</a>
+          <a href="#about" class="hover:text-amber-300 transition-colors">About</a>
+          <a href="#gallery" class="hover:text-amber-300 transition-colors">Gallery</a>
+          <a href="#testimonials" class="hover:text-amber-300 transition-colors">Reviews</a>
+          <a href="#blog" class="hover:text-amber-300 transition-colors">Blog</a>
+          <a href="#contact" class="hover:text-amber-300 transition-colors">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <button id="cta-order" class="hidden md:inline-flex items-center gap-2 bg-gradient-to-r from-amber-500 to-pink-300 text-neutral-900 px-4 py-2 rounded-full font-bold shadow-lg hover:scale-105 transition-transform focus:outline-none">Order Online</button>
+
+          <button id="mobile-btn" aria-expanded="false" aria-controls="mobile-menu" class="md:hidden p-2 rounded-md bg-white/6 hover:bg-white/8 focus:outline-none focus:ring-2 focus:ring-amber-300">
+            <span class="sr-only">Open main menu</span>
+            <svg class="h-6 w-6 text-amber-200" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+            </button>
+            </div>
+            </div>
+            </div>
+
+    <div id="mobile-menu" class="md:hidden bg-[#130f0e] border-t border-white/6 hidden">
+      <div class="px-4 pt-4 pb-6 space-y-3">
+        <a href="#menu" class="block px-3 py-2 rounded-md text-base font-medium">Menu</a>
+        <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium">About</a>
+        <a href="#gallery" class="block px-3 py-2 rounded-md text-base font-medium">Gallery</a>
+        <a href="#testimonials" class="block px-3 py-2 rounded-md text-base font-medium">Reviews</a>
+        <a href="#blog" class="block px-3 py-2 rounded-md text-base font-medium">Blog</a>
+        <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+        <button id="mobile-cta" class="w-full mt-2 bg-gradient-to-r from-amber-500 to-pink-300 text-neutral-900 px-4 py-2 rounded-full font-bold">Order Online</button>
+      </div>
+    </div>
+  </header>
+
+ 
+  <main class="pt-24">
+    <section id="hero" class="relative min-h-[72vh] overflow-hidden">
+      <img id="hero-bg" class="absolute inset-0 w-full h-full object-cover hero-bg" src="https://i.pinimg.com/1200x/d2/39/98/d23998d2e56196e53b1ece9c4615e9bd.jpg" alt="coffee shop background with cups and beans">
+      <div class="absolute inset-0 bg-gradient-to-b from-black/45 to-black/55"></div>
+
+      <div class="relative z-20 max-w-7xl mx-auto px-6 lg:px-8 py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-6">
+      <p class="inline-block px-3 py-1 rounded-full bg-white/6 text-sm text-amber-300 font-semibold">Small Batch Roasted — Since 2019</p>
+      <h2 class="hero-title text-white font-extrabold leading-tight text-4xl lg:text-6xl">Discover the Superior Taste in Every Sip — <span class="text-gradient">BODREN Coffee</span></h2>
+      <p class="text-gray-300 max-w-xl">We blend craft roasting with friendly service. Whether you like silky latte art or bold pour-overs, find a cup that tells a story. Visit our shop or order online.</p>
+
+              <div class="flex gap-3 items-center mt-4">
+              <a href="#menu" class="inline-flex items-center gap-3 bg-gradient-to-r from-amber-400 to-pink-300 text-neutral-900 px-5 py-3 rounded-full font-semibold shadow-lg hover:scale-105 transition-transform">View Menu</a>
+              <button id="hero-order" class="inline-flex items-center gap-3 border border-white/8 px-4 py-3 rounded-full text-sm font-semibold hover:bg-white/6">Book a Table</button>
+              </div>
+
+              <div class="mt-6 flex flex-wrap gap-3 text-sm text-gray-400">
+              <div class="flex items-center gap-2"><strong class="text-white">Open:</strong> Mon–Sun • 7:00 AM – 8:00 PM</div>
+              <div class="flex items-center gap-2"><strong class="text-white">Location:</strong> 12 Brew Lane, Pondicherry</div>
+              </div>
+              </div>
+
+          <div class="hidden lg:block">
+          
+              <div class="bg-gradient-to-b from-white/4 to-transparent p-6 rounded-3xl shadow-soft card-accent">
+              <h3 class="text-xl font-bold text-white mb-4">Today's Picks</h3>
+              <ul class="space-y-4">
+              <li class="flex items-center gap-4">
+              <img src="https://i.pinimg.com/736x/95/97/2a/95972a6113aa44005929c1285d48d2d1.jpg" alt="cappuccino" class="w-20 h-20 rounded-2xl object-cover border-2 border-white/6" />
+              <div>
+              <p class="font-semibold text-white">Cappuccino</p>
+              <p class="text-sm text-gray-400">Steamed milk, silky foam — ₹330</p>
+              </div>
+              </li>
+
+                  <li class="flex items-center gap-4">
+                  <img src="https://i.pinimg.com/736x/8b/7a/4a/8b7a4a18c7574eb5c4c183c172057d17.jpg" alt="latte" class="w-20 h-20 rounded-2xl object-cover border-2 border-white/6" />
+                  <div>
+                  <p class="font-semibold text-white">Latte</p>
+                  <p class="text-sm text-gray-400">Creamy & smooth — ₹550</p>
+                  </div>
+                  </li>
+
+                <li class="flex items-center gap-4">
+                <img src="https://i.pinimg.com/736x/8c/ff/92/8cff92963053f9b5b8625156b7ed2ace.jpg" alt="cold brew" class="w-20 h-20 rounded-2xl object-cover border-2 border-white/6" />
+                <div>
+                <p class="font-semibold text-white">Cold Brew</p>
+                <p class="text-sm text-gray-400">Slow steeped — ₹1100</p>
+                </div>
+                </li>
+                </ul>
+                </div>
+                </div>
+
+        </div>
+      </div>
+    </section>
+
+    
+        <section id="menu" class="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div>
+          <h2 class="text-4xl font-extrabold text-white">Our Menu</h2>
+          <p class="mt-3 text-gray-300 max-w-sm">Explore house classics and seasonal specials. Everything is made with carefully sourced beans and freshly steamed milk.</p>
+
+          <div class="mt-6 space-y-4">
+          <label class="flex items-center gap-2 text-sm text-gray-400">
+              <input type="radio" name="filter" value="all" checked class="accent-amber-400" />
+              All
+          </label>
+          <label class="flex items-center gap-2 text-sm text-gray-400">
+          <input type="radio" name="filter" value="hot" class="accent-amber-400" />
+              Hot Coffee
+          </label>
+          <label class="flex items-center gap-2 text-sm text-gray-400">
+          <input type="radio" name="filter" value="cold" class="accent-amber-400" />
+              Cold & Iced
+          </label>
+          <label class="flex items-center gap-2 text-sm text-gray-400">
+              <input type="radio" name="filter" value="snacks" class="accent-amber-400" />
+              Snacks & Desserts
+          </label>
+          </div>
+
+        </div>
+
+        <div class="lg:col-span-2">
+
+          <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+           
+            <article class="bg-[#231915] p-6 rounded-2xl shadow-soft card-accent">
+              <img src="https://i.pinimg.com/736x/77/b0/5a/77b05a3910b3f1eb2064f0dcaa2ab703.jpg" alt="Cappuccino cup with foam art" class="w-full h-44 object-cover rounded-xl mb-4" />
+              <h3 class="text-lg font-bold text-white">Cappuccino</h3>
+              <p class="text-sm text-gray-400 mt-1">Classic Italian — espresso, steamed milk, luscious foam.</p>
+              <div class="mt-4 flex items-center justify-between">
+              <div class="text-2xl font-extrabold">₹330</div>
+              <button class="px-3 py-2 bg-amber-500 rounded-full font-semibold text-neutral-900">Add</button>
+              </div>
+            </article>
+
+            <article class="bg-[#231915] p-6 rounded-2xl shadow-soft card-accent">
+              <img src="https://i.pinimg.com/736x/b6/49/0a/b6490a17e0ba8036428edff41c6c8580.jpg" alt="Latte with foam art" class="w-full h-44 object-cover rounded-xl mb-4" />
+              <h3 class="text-lg font-bold text-white">Latte</h3>
+              <p class="text-sm text-gray-400 mt-1">Silky milk over a bold shot of espresso.</p>
+              <div class="mt-4 flex items-center justify-between">
+              <div class="text-2xl font-extrabold">₹550</div>
+              <button class="px-3 py-2 bg-amber-500 rounded-full font-semibold text-neutral-900">Add</button>
+              </div>
+            </article>
+
+            <article class="bg-[#231915] p-6 rounded-2xl shadow-soft card-accent">
+              <img src="https://i.pinimg.com/736x/3a/39/4b/3a394b88494bcabce6405484182d9d62.jpg" alt="Cold brew in glass" class="w-full h-44 object-cover rounded-xl mb-4" />
+              <h3 class="text-lg font-bold text-white">Cold Brew</h3>
+              <p class="text-sm text-gray-400 mt-1">Slow steeped for smooth, low-acidity flavor.</p>
+              <div class="mt-4 flex items-center justify-between">
+              <div class="text-2xl font-extrabold">₹1100</div>
+              <button class="px-3 py-2 bg-amber-500 rounded-full font-semibold text-neutral-900">Add</button>
+              </div>
+            </article>
+
+            <article class="bg-[#231915] p-6 rounded-2xl shadow-soft card-accent">
+              <img src="https://i.pinimg.com/1200x/f0/71/9f/f0719ffc75c241e47f97a528b9673e92.jpg" alt="Mocha with chocolate" class="w-full h-44 object-cover rounded-xl mb-4" />
+              <h3 class="text-lg font-bold text-white">Mocha</h3>
+              <p class="text-sm text-gray-400 mt-1">Chocolatey twist on a latte — comforting and rich.</p>
+              <div class="mt-4 flex items-center justify-between">
+              <div class="text-2xl font-extrabold">₹750</div>
+              <button class="px-3 py-2 bg-amber-500 rounded-full font-semibold text-neutral-900">Add</button>
+              </div>
+            </article>
+
+            <article class="bg-[#231915] p-6 rounded-2xl shadow-soft card-accent">
+              <img src="https://i.pinimg.com/736x/c3/08/3f/c3083f19382f9853b01595c0cf73adae.jpg" alt="Espresso in cup" class="w-full h-44 object-cover rounded-xl mb-4" />
+              <h3 class="text-lg font-bold text-white">Espresso</h3>
+              <p class="text-sm text-gray-400 mt-1">Intense, focused shot of pure coffee.</p>
+              <div class="mt-4 flex items-center justify-between">
+              <div class="text-2xl font-extrabold">₹120</div>
+              <button class="px-3 py-2 bg-amber-500 rounded-full font-semibold text-neutral-900">Add</button>
+              </div>
+            </article>
+
+            <article class="bg-[#231915] p-6 rounded-2xl shadow-soft card-accent">
+              <img src="https://i.pinimg.com/736x/3d/eb/7e/3deb7eedf461ed6fc13cdb78abebffe3.jpg" alt="Iced latte" class="w-full h-44 object-cover rounded-xl mb-4" />
+              <h3 class="text-lg font-bold text-white">Iced Latte</h3>
+              <p class="text-sm text-gray-400 mt-1">Chilled refreshment for sunny days.</p>
+              <div class="mt-4 flex items-center justify-between">
+              <div class="text-2xl font-extrabold">₹250</div>
+              <button class="px-3 py-2 bg-amber-500 rounded-full font-semibold text-neutral-900">Add</button>
+              </div>
+            </article>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+   
+    <section id="about" class="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div>
+          <h2 class="text-4xl font-extrabold text-white">A Story That Inspires</h2>
+          <p class="mt-4 text-gray-300">BODREN started as a small counter with big dreams: to bring carefully roasted beans and handcrafted drinks to our community. We travel to partner farms, sample green beans, and roast small batches that highlight each origin's best flavors.</p>
+
+          <div class="mt-6 space-y-6">
+          <div class="bg-[#241918] p-6 rounded-2xl shadow-soft">
+          <h3 class="text-xl font-bold text-white">High-Quality Coffee Beans</h3>
+          <p class="text-sm text-gray-400 mt-2">We select beans with tasting scores above 83 and roast them to highlight unique tasting notes — floral, chocolate, caramel, or bright citrus.</p>
+          </div>
+
+            <div class="bg-[#241918] p-6 rounded-2xl shadow-soft">
+            <h3 class="text-xl font-bold text-white">Atmosphere of Inspiration</h3>
+            <p class="text-sm text-gray-400 mt-2">A cozy, sunlit place for work, study or conversation. Free Wi-Fi, comfortable seating and charging points make us your second home.</p>
+            </div>
+
+            <div class="bg-[#241918] p-6 rounded-2xl shadow-soft">
+            <h3 class="text-xl font-bold text-white">Professional Barista Team</h3>
+            <p class="text-sm text-gray-400 mt-2">Our baristas are trained in brewing methods and customer care. They love recommending drinks based on what you like.</p>
+            </div>
+            </div>
+            </div>
+
+            <div class="relative">
+            <img src="https://images.unsplash.com/photo-1511398594026-8aa4c2d4f2d1?auto=format&fit=crop&w=900&q=60" alt="baristas preparing coffee" class="w-full rounded-3xl shadow-soft object-cover" style="min-height:380px; max-height:560px;" />
+            <div class="absolute bottom-6 left-6 bg-gradient-to-r from-amber-500 to-pink-300 text-neutral-900 px-4 py-3 rounded-full font-bold">Reserve a Table</div>
+            </div>
+            </div>
+    </section>
+
+    
+  <section id="gallery" class="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+      <h2 class="text-4xl font-extrabold text-white">Gallery</h2>
+      <p class="text-gray-300 mt-2 max-w-2xl">Moments from our shop — drinks, people, and the craft behind each cup.</p>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-6">
+        <img src="https://i.pinimg.com/736x/77/b0/5a/77b05a3910b3f1eb2064f0dcaa2ab703.jpg" alt="cappuccino close up" class="w-full h-52 object-cover rounded-xl shadow-soft" />
+        <img src="https://i.pinimg.com/1200x/f0/71/9f/f0719ffc75c241e47f97a528b9673e92.jpg" alt="latte close up" class="w-full h-52 object-cover rounded-xl shadow-soft" />
+        <img src="https://i.pinimg.com/736x/c3/08/3f/c3083f19382f9853b01595c0cf73adae.jpg" alt="cold brew" class="w-full h-52 object-cover rounded-xl shadow-soft" />
+        <img src="https://i.pinimg.com/736x/3d/eb/7e/3deb7eedf461ed6fc13cdb78abebffe3.jpg" alt="barista making coffee" class="w-full h-52 object-cover rounded-xl shadow-soft" />
+      </div>
+
+      <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-[#231915] p-6 rounded-2xl">
+        <h3 class="text-lg font-bold text-white">Seasonal Menu</h3>
+        <p class="text-sm text-gray-400 mt-2">Pumpkin spice and citrus blends make a return every autumn — follow our blog for updates.</p>
+        </div>
+        <div class="bg-[#231915] p-6 rounded-2xl">
+        <h3 class="text-lg font-bold text-white">Events & Tasting</h3>
+        <p class="text-sm text-gray-400 mt-2">Join our weekend cupping sessions and latte-art classes. Sign up below.</p>
+        </div>
+      </div>
+  </section>
+
+   
+    <section id="testimonials" class="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+      <h2 class="text-4xl font-extrabold text-white">What Our Customers Say</h2>
+      <p class="text-gray-300 mt-2 max-w-2xl">Real reviews from our community.</p>
+
+      <div class="mt-8 bg-[#241918] p-6 rounded-2xl shadow-soft">
+      <div id="slides" class="relative">
+      <div class="slide is-active" data-index="0">
+            <p class="text-xl italic text-gray-200">"Best coffee in town — every sip is consistent and delicious. The baristas are always friendly."</p>
+      <div class="mt-4 flex items-center gap-3">
+      <img src="https://i.pinimg.com/736x/d7/dd/9d/d7dd9d69939580a997567d2104935245.jpg" alt="client 1" class="w-12 h-12 rounded-full object-cover" />
+      <div>
+                <p class="font-bold text-white">Raju</p>
+                <p class="text-sm text-gray-400">Regular</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide" data-index="1">
+            <p class="text-xl italic text-gray-200">"I loved the cold brew — smooth and not bitter. Cozy place to work and meet friends."</p>
+          <div class="mt-4 flex items-center gap-3">
+          <img src="https://i.pinimg.com/736x/1e/e8/ab/1ee8ab51af8996aaec5a6de6ac9d1435.jpg" alt="client 2" class="w-12 h-12 rounded-full object-cover" />
+              <div>
+                <p class="font-bold text-white">Anjali</p>
+                <p class="text-sm text-gray-400">Student</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide" data-index="2">
+            <p class="text-xl italic text-gray-200">"The latte art is beautiful — they really care about presentation and flavor."</p>
+            <div class="mt-4 flex items-center gap-3">
+              <img src="https://i.pinimg.com/736x/fb/a4/79/fba4798f19d361e62c1e7c42eff910dd.jpg" alt="client 3" class="w-12 h-12 rounded-full object-cover" />
+              <div>
+                <p class="font-bold text-white">Vikram</p>
+                <p class="text-sm text-gray-400">Designer</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 flex items-center gap-3">
+            <button id="prev" class="px-3 py-2 bg-white/6 rounded-md">Prev</button>
+            <button id="next" class="px-3 py-2 bg-white/6 rounded-md">Next</button>
+            <div class="ml-auto text-sm text-gray-400">Showing community reviews</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+   
+    <section id="team" class="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+      <h2 class="text-4xl font-extrabold text-white">Meet Our Team</h2>
+      <p class="text-gray-300 mt-2 max-w-2xl">Baristas, roasters, and folks who help run the show.</p>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="bg-[#231915] p-6 rounded-2xl text-center">
+          <img src="https://i.pinimg.com/736x/2e/81/5d/2e815daa34fce36e0f18777bba2d2355.jpg" alt="barista" class="w-28 h-28 rounded-full mx-auto object-cover shadow-soft" />
+          <h4 class="mt-4 font-bold text-white">Meena</h4>
+          <p class="text-sm text-gray-400">Head Barista</p>
+        </div>
+
+        <div class="bg-[#231915] p-6 rounded-2xl text-center">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=200&q=60" alt="roaster" class="w-28 h-28 rounded-full mx-auto object-cover shadow-soft" />
+          <h4 class="mt-4 font-bold text-white">tassa</h4>
+          <p class="text-sm text-gray-400">Roaster</p>
+        </div>
+
+        <div class="bg-[#231915] p-6 rounded-2xl text-center">
+          <img src="https://i.pinimg.com/736x/1d/f1/48/1df148bff017c65474e302ce4b0d3ec5.jpg" alt="manager" class="w-28 h-28 rounded-full mx-auto object-cover shadow-soft" />
+          <h4 class="mt-4 font-bold text-white">Sana</h4>
+          <p class="text-sm text-gray-400">Manager</p>
+        </div>
+      </div>
+    </section>
+
+    
+    <section id="blog" class="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+      <h2 class="text-4xl font-extrabold text-white">From Our Journal</h2>
+      <p class="text-gray-300 mt-2 max-w-2xl">Tips about coffee, behind the scenes, and seasonal recipes.</p>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-[#241918] p-6 rounded-2xl">
+          <h3 class="text-lg font-bold text-white">How to Brew the Perfect Pour-over</h3>
+          <p class="text-sm text-gray-400 mt-2">A simple step-by-step guide for consistent cup-to-cup quality.</p>
+          <a href="#" class="mt-4 inline-block text-amber-300 font-semibold">Read more →</a>
+        </article>
+
+        <article class="bg-[#241918] p-6 rounded-2xl">
+          <h3 class="text-lg font-bold text-white">Choosing the Right Beans</h3>
+          <p class="text-sm text-gray-400 mt-2">Notes on origin, roast profile, and tasting notes.</p>
+          <a href="#" class="mt-4 inline-block text-amber-300 font-semibold">Read more →</a>
+        </article>
+
+        <article class="bg-[#241918] p-6 rounded-2xl">
+          <h3 class="text-lg font-bold text-white">Latte Art Basics</h3>
+          <p class="text-sm text-gray-400 mt-2">Practice drills to make hearts and rosettas at home.</p>
+          <a href="#" class="mt-4 inline-block text-amber-300 font-semibold">Read more →</a>
+        </article>
+      </div>
+    </section>
+
+   
+    <section id="cta" class="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+      <div class="bg-gradient-to-r from-[#2a1f1d] via-[#201716] to-[#2a1f1d] p-10 rounded-3xl shadow-soft text-center">
+        <h2 class="text-3xl font-extrabold text-white">Join our Coffee Club</h2>
+        <p class="mt-2 text-gray-300">Get exclusive discounts, brewing tips, and early access to events.</p>
+
+        <form id="newsletter" class="mt-6 max-w-xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <input aria-label="your name" type="text" name="name" placeholder="Your name" class="px-4 py-3 rounded-md bg-[#161210] border border-white/6 focus:ring-2 focus:ring-amber-300" required />
+          <input aria-label="email" type="email" name="email" placeholder="you@example.com" class="px-4 py-3 rounded-md bg-[#161210] border border-white/6 focus:ring-2 focus:ring-amber-300" required />
+          <button type="submit" class="px-4 py-3 rounded-md bg-gradient-to-r from-amber-400 to-pink-300 font-semibold text-neutral-900">Subscribe</button>
+        </form>
+      </div>
+    </section>
+
+   
+    <section id="contact" class="max-w-7xl mx-auto px-6 lg:px-8 py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <div>
+          <h2 class="text-4xl font-extrabold text-white">Contact & Visit</h2>
+          <p class="mt-2 text-gray-300">We're happy to host you — use the map or reach out directly.</p>
+
+          <div class="mt-6 space-y-4">
+            <div class="bg-[#241918] p-6 rounded-2xl">
+              <h4 class="font-bold text-white">Address</h4>
+              <p class="text-sm text-gray-400 mt-1">12 Brew Lane, Pondicherry</p>
+            </div>
+
+            <div class="bg-[#241918] p-6 rounded-2xl">
+              <h4 class="font-bold text-white">Opening Hours</h4>
+              <p class="text-sm text-gray-400 mt-1">Mon–Sun: 7:00 AM – 8:00 PM</p>
+            </div>
+
+            <div class="bg-[#241918] p-6 rounded-2xl">
+              <h4 class="font-bold text-white">Phone & Email</h4>
+              <p class="text-sm text-gray-400 mt-1">+91 98765 43210 — hello@bodrencoffee.example</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+        
+          <div class="w-full h-80 bg-black/30 rounded-2xl flex items-center justify-center text-gray-400">Map placeholder — replace with real map iframe in production</div>
+
+          <form id="contact-form" class="mt-6 grid grid-cols-1 gap-3 bg-[#161210] p-4 rounded-2xl">
+            <input type="text" name="name" placeholder="Your name" class="px-4 py-3 rounded-md bg-transparent border border-white/6" required />
+            <input type="email" name="email" placeholder="Email" class="px-4 py-3 rounded-md bg-transparent border border-white/6" required />
+            <textarea name="message" rows="4" placeholder="Message" class="px-4 py-3 rounded-md bg-transparent border border-white/6" required></textarea>
+            <div class="flex gap-3">
+              <button type="submit" class="px-4 py-3 rounded-md bg-gradient-to-r from-amber-400 to-pink-300 font-semibold text-neutral-900">Send Message</button>
+              <button type="reset" class="px-4 py-3 rounded-md border border-white/6">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer-grad mt-12 text-gray-400">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div>
+        <h4 class="font-bold text-white">BODREN Coffee</h4>
+        <p class="text-sm mt-2">Artisan coffee shop. Small-batch roasted beans. Community space.</p>
+        <div class="mt-4 flex items-center gap-3">
+          <a href="#" class="text-gray-300 hover:text-amber-300">Instagram</a>
+          <a href="#" class="text-gray-300 hover:text-amber-300">Facebook</a>
+          <a href="#" class="text-gray-300 hover:text-amber-300">Twitter</a>
+        </div>
+      </div>
+
+      <div>
+        <h5 class="font-bold text-white">Quick Links</h5>
+        <ul class="mt-3 space-y-2 text-sm">
+          <li><a href="#menu" class="hover:text-amber-300">Menu</a></li>
+          <li><a href="#about" class="hover:text-amber-300">About</a></li>
+          <li><a href="#contact" class="hover:text-amber-300">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5 class="font-bold text-white">Subscribe</h5>
+        <p class="text-sm mt-2">Get monthly promotions and recipes.</p>
+        <form id="footer-newsletter" class="mt-3 flex gap-2">
+          <input aria-label="email footer" type="email" placeholder="you@example.com" class="px-3 py-2 rounded-md bg-[#161210] border border-white/6 flex-1" />
+          <button class="px-3 py-2 rounded-md bg-amber-500 text-neutral-900 font-semibold">Join</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="border-t border-white/6 py-6">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8 flex items-center justify-between text-sm text-gray-500">
+        <div>© <span id="year"></span> BODREN Coffee. All rights reserved.</div>
+        <div>Made with ❤️ in Pondicherry</div>
+      </div>
+    </div>
+  </footer>
+
+  
+  <script>
+   
+    const $ = q => document.querySelector(q);
+    const $$ = q => Array.from(document.querySelectorAll(q));
+
+    
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    
+    const mobileBtn = $('#mobile-btn');
+    const mobileMenu = $('#mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+      mobileBtn.setAttribute('aria-expanded', String(!expanded));
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    
+    const heroBg = document.getElementById('hero-bg');
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if(heroBg) heroBg.style.transform = `translateY(${y * 0.15}px) scale(1.02)`;
+    });
+
+  
+    (function testimonialSlider(){
+      const slides = $$('#slides .slide');
+      let idx = 0;
+      const show = i => {
+        slides.forEach(s => s.classList.remove('is-active'));
+        slides[i].classList.add('is-active');
+      };
+      $('#next').addEventListener('click', ()=>{ idx = (idx+1)%slides.length; show(idx); });
+      $('#prev').addEventListener('click', ()=>{ idx = (idx-1+slides.length)%slides.length; show(idx); });
+     
+      setInterval(()=>{ idx = (idx+1)%slides.length; show(idx); }, 6000);
+    })();
+
+    
+    (function menuFilter(){
+      const radios = $$('[name="filter"]');
+      const cards = $$('#menu-grid article');
+      const map = {
+        all: () => true,
+        hot: c => c.textContent.toLowerCase().includes('espresso') || c.textContent.toLowerCase().includes('latte') || c.textContent.toLowerCase().includes('cappuccino'),
+        cold: c => c.textContent.toLowerCase().includes('cold') || c.textContent.toLowerCase().includes('iced') || c.textContent.toLowerCase().includes('brew'),
+        snacks: c => c.textContent.toLowerCase().includes('cake') || c.textContent.toLowerCase().includes('snack')
+      };
+      radios.forEach(r => r.addEventListener('change', ()=>{
+        const val = document.querySelector('[name="filter"]:checked').value;
+        cards.forEach(card => card.style.display = map[val](card)?'block':'none');
+      }));
+    })();
+
+   
+    $('#newsletter').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('Thanks! You are subscribed. (This demo doesn\'t send data)');
+      e.target.reset();
+    });
+
+    
+    $('#contact-form').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      alert('Message sent! We will reply within 48 hours.');
+      e.target.reset();
+    });
+
+   
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Escape'){
+        if(!mobileMenu.classList.contains('hidden')) mobileMenu.classList.add('hidden');
+      }
+    });
+
+    (function revealOnScroll(){
+      const sections = document.querySelectorAll('section');
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(ent=>{
+          if(ent.isIntersecting){
+            ent.target.classList.add('is-visible');
+            io.unobserve(ent.target);
+          }
+        })
+      },{threshold:0.12});
+      sections.forEach(s=>io.observe(s));
+    })();
+
+  </script>
+
+</body>
+</html>
